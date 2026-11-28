@@ -1,0 +1,21 @@
+{
+  "state": false,
+  "preampType": "or120",
+  "preamp": {
+    "state": true,
+    "level": 1,
+    "samples": 1024,
+    "pre": {
+      "state": true,
+      "oversample": "4x",
+      "gain": 0.5,
+      "fac": 2
+    },
+    "post": {
+      "state": true,
+      "oversample": "4x",
+      "bass": 0,
+      "treble": 0
+    }
+  }
+}

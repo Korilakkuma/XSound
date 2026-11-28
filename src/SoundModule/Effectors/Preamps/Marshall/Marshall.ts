@@ -87,7 +87,7 @@ export class PreEqualizer extends Effector {
 
     this.highpass3.type            = 'highpass';
     this.highpass3.frequency.value = filterParams.highpasses[2].frequency;
-    this.highpass3.Q.value         = filterParams.highpasses[2].Q;;
+    this.highpass3.Q.value         = filterParams.highpasses[2].Q;
     this.highpass3.gain.value      = 0;  // Not used
 
     // `PreEqualizer` is not connected by default
@@ -149,7 +149,7 @@ export class PreEqualizer extends Effector {
         }
 
         case 'oversample': {
-          return this.shaper.curve;
+          return this.shaper.oversample;
         }
 
         case 'gain': {

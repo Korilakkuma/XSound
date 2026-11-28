@@ -117,6 +117,7 @@ X.AmpSimulator.Preamps.Uberschall(context: AudioContext);
 X.AmpSimulator.Preamps.AC30(context: AudioContext);
 X.AmpSimulator.Preamps.DR103(context: AudioContext);
 X.AmpSimulator.Preamps.OR120(context: AudioContext);
+X.AmpSimulator.Preamps.CrushPro120(context: AudioContext);
 X.AmpSimulator.Cabinets.SimpleCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.FilterBankCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.IRCabinet(context: AudioContext);

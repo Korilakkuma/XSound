@@ -40,6 +40,7 @@ export class PreEqualizer extends Effector {
     this.highpass = context.createBiquadFilter();
     this.lowpass  = context.createBiquadFilter();
 
+    // Initialize parameters
     this.shaper.oversample = '4x';
 
     this.preGain.gain.value = 0.5;
@@ -47,10 +48,12 @@ export class PreEqualizer extends Effector {
     this.highpass.type            = 'highpass';
     this.highpass.frequency.value = 160;
     this.highpass.Q.value         = 1.0;
+    this.highpass.gain.value      = 0;  // Not used
 
     this.lowpass.type            = 'lowpass';
     this.lowpass.frequency.value = 5000;
     this.lowpass.Q.value         = -3;
+    this.lowpass.gain.value      = 0;  // Not used
 
     // `PreEqualizer` is not connected by default
     this.deactivate();
@@ -208,6 +211,7 @@ export class PostEqualizer extends Effector {
     this.tone.type            = 'lowpass';
     this.tone.frequency.value = 10000;
     this.tone.Q.value         = 0.5;
+    this.tone.gain.value      = 0;  // Not used
 
     // `PostEqualizer` is not connected by default
     this.deactivate();

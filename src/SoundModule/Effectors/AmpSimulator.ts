@@ -12,6 +12,7 @@ import type { Studio5150Params } from './Preamps/Peavey/Studio5150';
 import type { UberschallParams } from './Preamps/Bogner/Uberschall';
 import type { AC30Params } from './Preamps/VOX/AC30';
 import type { DR103Params } from './Preamps/Hiwatt/DR103';
+import type { OR120Params } from './Preamps/Orange/OR120';
 import type { SimpleCabinetParams } from './Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './Cabinets/IRCabinet';
@@ -31,11 +32,12 @@ import { Studio5150 } from './Preamps/Peavey/Studio5150';
 import { Uberschall } from './Preamps/Bogner/Uberschall';
 import { AC30 } from './Preamps/VOX/AC30';
 import { DR103 } from './Preamps/Hiwatt/DR103';
+import { OR120 } from './Preamps/Orange/OR120';
 import { SimpleCabinet } from './Cabinets/SimpleCabinet';
 import { FilterBankCabinet } from './Cabinets/FilterBankCabinet';
 import { IRCabinet } from './Cabinets/IRCabinet';
 
-export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103';
+export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103' | 'or120';
 
 export type CabinetType = 'simple' | 'filterbank' | 'IR';
 
@@ -46,7 +48,7 @@ export type AmpSimulatorParams = {
   type?: PreampType,  // for compatible
   preampType?: PreampType,
   cabinetType?: CabinetType,
-  preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params;
+  preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params;
   cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams
 };
 
@@ -57,7 +59,7 @@ export class AmpSimulator extends Effector {
   private preampType: PreampType   = 'jmp';
   private cabinetType: CabinetType = 'simple';
 
-  private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103;
+  private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120;
   private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet;
 
   // for export
@@ -75,7 +77,8 @@ export class AmpSimulator extends Effector {
     Studio5150,
     Uberschall,
     AC30,
-    DR103
+    DR103,
+    OR120
   } as const;
 
   // for export
@@ -318,6 +321,13 @@ export class AmpSimulator extends Effector {
 
                 break;
               }
+
+              case 'or120': {
+                this.preampType = 'or120';
+                this.preamp     = new OR120(this.context);
+
+                break;
+              }
             }
 
             this.connect();
@@ -423,6 +433,13 @@ export class AmpSimulator extends Effector {
               case 'dr103': {
                 this.preampType = 'dr103';
                 this.preamp     = new DR103(this.context);
+
+                break;
+              }
+
+              case 'or120': {
+                this.preampType = 'or120';
+                this.preamp     = new OR120(this.context);
 
                 break;
               }
@@ -547,6 +564,12 @@ export class AmpSimulator extends Effector {
 
             if (this.preamp instanceof DR103) {
               const v: DR103Params = value;
+
+              this.preamp.param(v);
+            }
+
+            if (this.preamp instanceof OR120) {
+              const v: OR120Params = value;
 
               this.preamp.param(v);
             }

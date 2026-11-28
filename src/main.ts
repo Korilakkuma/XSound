@@ -86,6 +86,7 @@ import type { AC30, AC30Params } from './SoundModule/Effectors/Preamps/VOX/AC30'
 import type { PreEqualizerParams as HiwattPreEqualizerParams, PostEqualizerParams as HiwattPostEqualizerParams } from './SoundModule/Effectors/Preamps/Hiwatt/Hiwatt';
 import type { DR103, DR103Params } from './SoundModule/Effectors/Preamps/Hiwatt/DR103';
 import type { PreEqualizerParams as OrangePreEqualizerParams, PostEqualizerParams as OrangePostEqualizerParams } from './SoundModule/Effectors/Preamps/Orange/Orange';
+import type { OR120, OR120Params } from './SoundModule/Effectors/Preamps/Orange/OR120';
 import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
@@ -779,6 +780,8 @@ export type {
   DR103Params,
   OrangePreEqualizerParams,
   OrangePostEqualizerParams,
+  OR120,
+  OR120Params,
   SimpleCabinetParams,
   FilterBankCabinetParams,
   IRCabinetParams,

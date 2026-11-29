@@ -119,6 +119,7 @@ X.AmpSimulator.Preamps.DR103(context: AudioContext);
 X.AmpSimulator.Preamps.OR120(context: AudioContext);
 X.AmpSimulator.Preamps.CrushPro120(context: AudioContext);
 X.AmpSimulator.Preamps.Savage120(context: AudioContext);
+X.AmpSimulator.Preamps.Fireball100(context: AudioContext);
 X.AmpSimulator.Cabinets.SimpleCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.FilterBankCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.IRCabinet(context: AudioContext);

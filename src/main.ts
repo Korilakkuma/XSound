@@ -90,6 +90,7 @@ import type { OR120, OR120Params } from './SoundModule/Effectors/Preamps/Orange/
 import type { CrushPro120, CrushPro120Params } from './SoundModule/Effectors/Preamps/Orange/CrushPro120';
 import type { PreEqualizerParams as ENGLPreEqualizerParams, PostEqualizerParams as ENGLPostEqualizerParams } from './SoundModule/Effectors/Preamps/ENGL/ENGL';
 import type { Savage120, Savage120Params } from './SoundModule/Effectors/Preamps/ENGL/Savage120';
+import type { Fireball100, Fireball100Params } from './SoundModule/Effectors/Preamps/ENGL/Fireball100';
 import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
@@ -791,6 +792,8 @@ export type {
   ENGLPostEqualizerParams,
   Savage120,
   Savage120Params,
+  Fireball100,
+  Fireball100Params,
   SimpleCabinetParams,
   FilterBankCabinetParams,
   IRCabinetParams,

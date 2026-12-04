@@ -22,31 +22,31 @@ export class FilterBankCabinet extends Effector {
    */
   public static readonly FilterBankPresets = {
     default: {
-      notch     : { frequency: 8800, gain: 0.0,  Q: 0.6 },
-      preTone   : { frequency: 4400, gain: 0.0,  Q: 0.0 },
-      postTone  : { frequency: 6400, gain: 0.0,  Q: 6.4 },
-      preBass   : { frequency: 120,  gain: 0.0,  Q: 2.0 },
-      postBass  : { frequency: 80,   gain: 0.0,  Q: 6.0 },
+      notch     : { frequency: 8800, gain:  0.0, Q: 0.6 },
+      preTone   : { frequency: 4400, gain:  0.0, Q: 0.0 },
+      postTone  : { frequency: 6400, gain:  0.0, Q: 6.4 },
+      preBass   : { frequency:  120, gain:  0.0, Q: 2.0 },
+      postBass  : { frequency:   80, gain:  0.0, Q: 6.0 },
       postMiddle: { frequency: 1340, gain: -8.0, Q: 3.0 },
-      postTreble: { frequency: 1340, gain: 8.0,  Q: 3.0 }
+      postTreble: { frequency: 1340, gain:  8.0, Q: 3.0 }
     },
     postTreble: {
-      notch     : { frequency: 10800, gain: 0.0,   Q: 2.0 },
-      preTone   : { frequency: 4000,  gain: 0.0,   Q: 1.5 },
-      postTone  : { frequency: 6000,  gain: 0.0,   Q: 8.0 },
-      preBass   : { frequency: 180,   gain: 0.0,   Q: -0.4 },
-      postBass  : { frequency: 90,    gain: 0.0,   Q: 6.0 },
-      postMiddle: { frequency: 1600,  gain: -12.0, Q: 3.0 },
-      postTreble: { frequency: 680,   gain: 4.0,   Q: 0.0 }
+      notch     : { frequency: 10800, gain:   0.0, Q:  2.0 },
+      preTone   : { frequency:  4000, gain:   0.0, Q:  1.5 },
+      postTone  : { frequency:  6000, gain:   0.0, Q:  8.0 },
+      preBass   : { frequency:   180, gain:   0.0, Q: -0.4 },
+      postBass  : { frequency:    90, gain:   0.0, Q:  6.0 },
+      postMiddle: { frequency:  1600, gain: -12.0, Q:  3.0 },
+      postTreble: { frequency:   680, gain:   4.0, Q:  0.0 }
     },
     postMiddle: {
-      notch     : { frequency: 8000, gain: 0.0,  Q: 1.2 },
-      preTone   : { frequency: 2800, gain: 0.0,  Q: 2.0 },
-      postTone  : { frequency: 5200, gain: 0.0,  Q: 10.0 },
-      preBass   : { frequency: 120,  gain: 0.0,  Q: 0.0 },
-      postBass  : { frequency: 80,   gain: 0.0,  Q: 12.0 },
-      postMiddle: { frequency: 1000, gain: -3.0, Q: 1.4 },
-      postTreble: { frequency: 500,  gain: 3.0,  Q: 0.0 }
+      notch     : { frequency: 8000, gain:  0.0,  Q:  1.2 },
+      preTone   : { frequency: 2800, gain:  0.0,  Q:  2.0 },
+      postTone  : { frequency: 5200, gain:  0.0,  Q: 10.0 },
+      preBass   : { frequency:  120, gain:  0.0,  Q:  0.0 },
+      postBass  : { frequency:   80, gain:  0.0,  Q: 12.0 },
+      postMiddle: { frequency: 1000, gain: -3.0,  Q:  1.4 },
+      postTreble: { frequency:  500, gain:  3.0,  Q:  0.0 }
     }
   };
 

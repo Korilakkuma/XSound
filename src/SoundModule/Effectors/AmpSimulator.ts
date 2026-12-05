@@ -19,6 +19,7 @@ import type { Fireball100Params } from './Preamps/ENGL/Fireball100';
 import type { SimpleCabinetParams } from './Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './Cabinets/IRCabinet';
+import type { AV1960Params } from './Cabinets/Marshall/AV1960';
 
 import { Effector } from './Effector';
 import { JC120 } from './Preamps/JC120';
@@ -42,10 +43,11 @@ import { Fireball100 } from './Preamps/ENGL/Fireball100';
 import { SimpleCabinet } from './Cabinets/SimpleCabinet';
 import { FilterBankCabinet } from './Cabinets/FilterBankCabinet';
 import { IRCabinet } from './Cabinets/IRCabinet';
+import { AV1960 } from './Cabinets/Marshall/AV1960';
 
 export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103' | 'or120' | 'pro120' | 'savage120' | 'fireball100';
 
-export type CabinetType = 'simple' | 'filterbank' | 'IR';
+export type CabinetType = 'simple' | 'filterbank' | 'IR' | '1960AV';
 
 export type PreampCurve = Float32Array<ArrayBuffer> | null;
 
@@ -54,8 +56,8 @@ export type AmpSimulatorParams = {
   type?: PreampType,  // for compatible
   preampType?: PreampType,
   cabinetType?: CabinetType,
-  preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params | CrushPro120Params | Savage120Params | Fireball100Params;
-  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams
+  preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params | CrushPro120Params | Savage120Params | Fireball100Params,
+  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | AV1960Params
 };
 
 /**
@@ -66,7 +68,7 @@ export class AmpSimulator extends Effector {
   private cabinetType: CabinetType = 'simple';
 
   private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120 | CrushPro120 | Savage120 | Fireball100;
-  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet;
+  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | AV1960;
 
   // for export
   public static readonly Preamps = {
@@ -94,7 +96,8 @@ export class AmpSimulator extends Effector {
   public static readonly Cabinets = {
     SimpleCabinet,
     FilterBankCabinet,
-    IRCabinet
+    IRCabinet,
+    AV1960
   } as const;
 
   /**
@@ -525,6 +528,13 @@ export class AmpSimulator extends Effector {
 
                 break;
               }
+
+              case '1960AV': {
+                this.cabinetType = '1960AV';
+                this.cabinet     = new AV1960(this.context);
+
+                break;
+              }
             }
 
             this.connect();
@@ -663,6 +673,12 @@ export class AmpSimulator extends Effector {
 
             if (this.cabinet instanceof IRCabinet) {
               const v: IRCabinetParams = value;
+
+              this.cabinet.param(v);
+            }
+
+            if (this.cabinet instanceof AV1960) {
+              const v: AV1960Params = value;
 
               this.cabinet.param(v);
             }

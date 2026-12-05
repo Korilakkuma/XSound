@@ -95,6 +95,7 @@ import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/Simpl
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
 import type { AV1960, AV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/AV1960';
+import type { BV1960, BV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/BV1960';
 import type { ReverbParams, ReverbErrorText } from './SoundModule/Effectors/Reverb';
 import type { RingmodulatorParams } from './SoundModule/Effectors/Ringmodulator';
 import type { SlicerParams, SlicerType } from './SoundModule/Effectors/Slicer';
@@ -800,6 +801,8 @@ export type {
   IRCabinetParams,
   AV1960,
   AV1960Params,
+  BV1960,
+  BV1960Params,
   Reverb,
   ReverbParams,
   ReverbErrorText,

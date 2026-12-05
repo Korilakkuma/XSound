@@ -69,7 +69,7 @@ describe(SimpleCabinet.name, () => {
     };
 
     const params: SimpleCabinetParams = {
-      state: false,
+      state: false
     };
 
     beforeAll(() => {
@@ -94,7 +94,7 @@ describe(SimpleCabinet.name, () => {
   describe(cabinet.params.name, () => {
     test('should return parameters for simple cabinet as associative array', () => {
       expect(cabinet.params()).toStrictEqual({
-        state: true,
+        state: true
       });
     });
   });

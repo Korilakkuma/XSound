@@ -1,6 +1,6 @@
 {
   "name": "xsound",
-  "version": "4.3.35",
+  "version": "4.3.36",
   "engines": {
     "node": ">=24.0.0 <=26.14.x"
   },

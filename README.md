@@ -123,6 +123,7 @@ X.AmpSimulator.Preamps.Fireball100(context: AudioContext);
 X.AmpSimulator.Cabinets.SimpleCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.FilterBankCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.IRCabinet(context: AudioContext);
+X.AmpSimulator.Cabinets.AV1960(context: AudioContext);
 ```
 
 ## Demo

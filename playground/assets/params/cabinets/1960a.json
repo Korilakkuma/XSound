@@ -1,0 +1,14 @@
+{
+  "state": false,
+  "cabinetType": "1960A",
+  "cabinet": {
+    "state": true,
+    "notch": { "frequency": 8800, "gain": 0.0, "Q": 0.7 },
+    "preTone": { "frequency": 4400, "gain": 0.0, "Q": 0.2 },
+    "postTone": { "frequency": 6400, "gain": 0.0, "Q": 5.5 },
+    "preBass": { "frequency": 110, "gain": 0.0, "Q": 2.0 },
+    "postBass": { "frequency": 82, "gain": 0.0, "Q": 5.8 },
+    "postMiddle": { "frequency": 1200, "gain": -6.5, "Q": 2.2 },
+    "postTreble": { "frequency": 2500, "gain": 4.0, "Q": 0.0 }
+  }
+}

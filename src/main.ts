@@ -94,6 +94,7 @@ import type { Fireball100, Fireball100Params } from './SoundModule/Effectors/Pre
 import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
+import type { A1960, A1960Params } from './SoundModule/Effectors/Cabinets/Marshall/A1960';
 import type { AV1960, AV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/AV1960';
 import type { BV1960, BV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/BV1960';
 import type { ReverbParams, ReverbErrorText } from './SoundModule/Effectors/Reverb';
@@ -799,6 +800,8 @@ export type {
   SimpleCabinetParams,
   FilterBankCabinetParams,
   IRCabinetParams,
+  A1960,
+  A1960Params,
   AV1960,
   AV1960Params,
   BV1960,

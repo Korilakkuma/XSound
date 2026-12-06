@@ -50,6 +50,15 @@ export class FilterBankCabinet extends Effector {
     },
 
     // Marshall
+    A1960: {
+      notch     : { frequency: 8800, gain:  0.0, Q: 0.7 },
+      preTone   : { frequency: 4400, gain:  0.0, Q: 0.2 },
+      postTone  : { frequency: 6400, gain:  0.0, Q: 5.5 },
+      preBass   : { frequency:  110, gain:  0.0, Q: 2.0 },
+      postBass  : { frequency:   82, gain:  0.0, Q: 5.8 },
+      postMiddle: { frequency: 1200, gain: -6.5, Q: 2.2 },
+      postTreble: { frequency: 2500, gain:  4.0, Q: 0.0 }
+    },
     AV1960: {
       notch     : { frequency: 8200, gain:  0.0, Q: 0.8 },
       preTone   : { frequency: 3800, gain:  0.0, Q: 0.5 },

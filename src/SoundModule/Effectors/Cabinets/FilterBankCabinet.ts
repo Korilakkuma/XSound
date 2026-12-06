@@ -59,6 +59,15 @@ export class FilterBankCabinet extends Effector {
       postMiddle: { frequency: 1200, gain: -6.5, Q: 2.2 },
       postTreble: { frequency: 2500, gain:  4.0, Q: 0.0 }
     },
+    B1960: {
+      notch     : { frequency: 8400, gain:  0.0, Q: 0.8 },
+      preTone   : { frequency: 4100, gain:  0.0, Q: 0.4 },
+      postTone  : { frequency: 6000, gain:  0.0, Q: 6.0 },
+      preBass   : { frequency:  100, gain:  0.0, Q: 2.4 },
+      postBass  : { frequency:   75, gain:  0.0, Q: 6.5 },
+      postMiddle: { frequency: 1100, gain: -5.5, Q: 2.0 },
+      postTreble: { frequency: 2300, gain:  3.0, Q: 0.0 }
+    },
     AV1960: {
       notch     : { frequency: 8200, gain:  0.0, Q: 0.8 },
       preTone   : { frequency: 3800, gain:  0.0, Q: 0.5 },

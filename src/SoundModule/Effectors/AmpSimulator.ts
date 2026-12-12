@@ -74,7 +74,7 @@ export class AmpSimulator extends Effector {
   private cabinetType: CabinetType = 'simple';
 
   private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120 | CrushPro120 | Savage120 | Fireball100;
-  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | AV1960 | BV1960;
+  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | A1960 | B1960 | AV1960 | BV1960;
 
   // for export
   public static readonly Preamps = {

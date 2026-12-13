@@ -94,6 +94,7 @@ import type { Fireball100, Fireball100Params } from './SoundModule/Effectors/Pre
 import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
+import type { TwinReverb2x12OpenBack, TwinReverb2x12OpenBackParams } from './SoundModule/Effectors/Cabinets/Fender/TwinReverb2x12OpenBack';
 import type { A1960, A1960Params } from './SoundModule/Effectors/Cabinets/Marshall/A1960';
 import type { B1960, B1960Params } from './SoundModule/Effectors/Cabinets/Marshall/B1960';
 import type { AV1960, AV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/AV1960';
@@ -801,6 +802,8 @@ export type {
   SimpleCabinetParams,
   FilterBankCabinetParams,
   IRCabinetParams,
+  TwinReverb2x12OpenBack,
+  TwinReverb2x12OpenBackParams,
   A1960,
   A1960Params,
   B1960,

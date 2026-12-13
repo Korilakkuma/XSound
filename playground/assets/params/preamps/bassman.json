@@ -5,7 +5,7 @@
     "state": true,
     "pre": {
      "state": true,
-     "gain": 0,
+     "gain": 0.5,
      "bass": 0,
      "middle": 0,
      "treble": 0,

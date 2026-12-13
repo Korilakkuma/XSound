@@ -20,6 +20,7 @@ import type { SimpleCabinetParams } from './Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './Cabinets/IRCabinet';
 import type { TwinReverb2x12OpenBackParams } from './Cabinets/Fender/TwinReverb2x12OpenBack';
+import type { Bassman4x10OpenBackParams } from './Cabinets/Fender/Bassman4x10OpenBack';
 import type { A1960Params } from './Cabinets/Marshall/A1960';
 import type { B1960Params } from './Cabinets/Marshall/B1960';
 import type { AV1960Params } from './Cabinets/Marshall/AV1960';
@@ -48,6 +49,7 @@ import { SimpleCabinet } from './Cabinets/SimpleCabinet';
 import { FilterBankCabinet } from './Cabinets/FilterBankCabinet';
 import { IRCabinet } from './Cabinets/IRCabinet';
 import { TwinReverb2x12OpenBack } from './Cabinets/Fender/TwinReverb2x12OpenBack';
+import { Bassman4x10OpenBack } from './Cabinets/Fender/Bassman4x10OpenBack';
 import { A1960 } from './Cabinets/Marshall/A1960';
 import { B1960 } from './Cabinets/Marshall/B1960';
 import { AV1960 } from './Cabinets/Marshall/AV1960';
@@ -55,7 +57,7 @@ import { BV1960 } from './Cabinets/Marshall/BV1960';
 
 export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103' | 'or120' | 'pro120' | 'savage120' | 'fireball100';
 
-export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'twin2x12' | '1960A' | '1960B' | '1960AV' | '1960BV';
+export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'twin2x12' | 'bassman4x10' | '1960A' | '1960B' | '1960AV' | '1960BV';
 
 export type PreampCurve = Float32Array<ArrayBuffer> | null;
 
@@ -65,7 +67,7 @@ export type AmpSimulatorParams = {
   preampType?: PreampType,
   cabinetType?: CabinetType,
   preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params | CrushPro120Params | Savage120Params | Fireball100Params,
-  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | TwinReverb2x12OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params
+  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | TwinReverb2x12OpenBackParams | Bassman4x10OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params
 };
 
 /**
@@ -76,7 +78,7 @@ export class AmpSimulator extends Effector {
   private cabinetType: CabinetType = 'simple';
 
   private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120 | CrushPro120 | Savage120 | Fireball100;
-  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | TwinReverb2x12OpenBack | A1960 | B1960 | AV1960 | BV1960;
+  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | TwinReverb2x12OpenBack | Bassman4x10OpenBack | A1960 | B1960 | AV1960 | BV1960;
 
   // for export
   public static readonly Preamps = {
@@ -106,6 +108,7 @@ export class AmpSimulator extends Effector {
     FilterBankCabinet,
     IRCabinet,
     TwinReverb2x12OpenBack,
+    Bassman4x10OpenBack,
     A1960,
     B1960,
     AV1960,
@@ -548,6 +551,13 @@ export class AmpSimulator extends Effector {
                 break;
               }
 
+              case 'bassman4x10': {
+                this.cabinetType = 'bassman4x10';
+                this.cabinet     = new Bassman4x10OpenBack(this.context);
+
+                break;
+              }
+
               case '1960A': {
                 this.cabinetType = '1960A';
                 this.cabinet     = new A1960(this.context);
@@ -719,6 +729,12 @@ export class AmpSimulator extends Effector {
 
             if (this.cabinet instanceof TwinReverb2x12OpenBack) {
               const v: TwinReverb2x12OpenBackParams = value;
+
+              this.cabinet.param(v);
+            }
+
+            if (this.cabinet instanceof Bassman4x10OpenBack) {
+              const v: Bassman4x10OpenBackParams = value;
 
               this.cabinet.param(v);
             }

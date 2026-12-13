@@ -59,6 +59,15 @@ export class FilterBankCabinet extends Effector {
       postMiddle: { frequency:  900, gain: -6.5, Q: 1.8 },
       postTreble: { frequency: 2400, gain:  4.5, Q: 0.0 }
     },
+    Bassman4x10OpenBack: {
+      notch     : { frequency: 9200, gain:  0.0, Q: 0.65 },
+      preTone   : { frequency: 5000, gain:  0.0, Q: 0.10 },
+      postTone  : { frequency: 6800, gain:  0.0, Q: 3.80 },
+      preBass   : { frequency:  105, gain:  0.0, Q: 1.00 },
+      postBass  : { frequency:   72, gain:  0.0, Q: 1.80 },
+      postMiddle: { frequency:  950, gain: -4.0, Q: 1.60 },
+      postTreble: { frequency: 2300, gain:  4.0, Q: 0.00 }
+    },
 
     // Marshall
     A1960: {

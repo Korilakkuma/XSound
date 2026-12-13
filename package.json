@@ -2,7 +2,7 @@
   "name": "xsound",
   "version": "4.3.37",
   "engines": {
-    "node": ">=24.0.0 <=26.14.x"
+    "node": ">=24.0.0 <=26.15.x"
   },
   "description": "XSound gives Web Developers Powerful Audio Features Easily !",
   "main": "build/xsound.js",

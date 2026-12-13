@@ -1,0 +1,14 @@
+{
+  "state": false,
+  "cabinetType": "bassman4x10",
+  "cabinet": {
+    "state": true,
+    "notch": { "frequency": 9200, "gain": 0.0, "Q": 0.65 },
+    "preTone": { "frequency": 5000, "gain": 0.0, "Q": 0.1 },
+    "postTone": { "frequency": 6800, "gain": 0.0, "Q": 3.8 },
+    "preBass": { "frequency": 105, "gain": 0.0, "Q": 1.0 },
+    "postBass": { "frequency": 72, "gain": 0.0, "Q": 1.8 },
+    "postMiddle": { "frequency": 950, "gain": -4.0, "Q": 1.6 },
+    "postTreble": { "frequency": 2300, "gain": 4.0, "Q": 0.0 }
+  }
+}

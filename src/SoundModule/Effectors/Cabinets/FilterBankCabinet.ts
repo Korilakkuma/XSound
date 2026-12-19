@@ -105,6 +105,17 @@ export class FilterBankCabinet extends Effector {
       postBass  : { frequency:   78, gain:  0.0, Q: 6.5 },
       postMiddle: { frequency: 1400, gain: -3.5, Q: 2.0 },
       postTreble: { frequency: 2000, gain:  2.0, Q: 0.0 }
+    },
+
+    // Mesa/Boogie
+    Rectifier4x12CelestionVintage30: {
+      notch     : { frequency: 8000, gain:  0.0, Q: 0.8 },
+      preTone   : { frequency: 3600, gain:  0.0, Q: 0.5 },
+      postTone  : { frequency: 5400, gain:  0.0, Q: 6.2 },
+      preBass   : { frequency:  105, gain:  0.0, Q: 2.2 },
+      postBass  : { frequency:   80, gain:  0.0, Q: 6.8 },
+      postMiddle: { frequency: 1250, gain: -4.5, Q: 2.0 },
+      postTreble: { frequency: 2400, gain:  3.5, Q: 0.0 }
     }
   };
 

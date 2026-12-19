@@ -100,6 +100,7 @@ import type { A1960, A1960Params } from './SoundModule/Effectors/Cabinets/Marsha
 import type { B1960, B1960Params } from './SoundModule/Effectors/Cabinets/Marshall/B1960';
 import type { AV1960, AV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/AV1960';
 import type { BV1960, BV1960Params } from './SoundModule/Effectors/Cabinets/Marshall/BV1960';
+import type { Rectifier4x12CelestionVintage30, Rectifier4x12CelestionVintage30Params } from './SoundModule/Effectors/Cabinets/MesaBoogie/Rectifier4x12CelestionVintage30';
 import type { ReverbParams, ReverbErrorText } from './SoundModule/Effectors/Reverb';
 import type { RingmodulatorParams } from './SoundModule/Effectors/Ringmodulator';
 import type { SlicerParams, SlicerType } from './SoundModule/Effectors/Slicer';
@@ -815,6 +816,8 @@ export type {
   AV1960Params,
   BV1960,
   BV1960Params,
+  Rectifier4x12CelestionVintage30,
+  Rectifier4x12CelestionVintage30Params,
   Reverb,
   ReverbParams,
   ReverbErrorText,

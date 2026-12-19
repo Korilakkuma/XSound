@@ -1,0 +1,14 @@
+{
+  "state": false,
+  "cabinetType": "mark1x12",
+  "cabinet": {
+    "state": true,
+    "notch": { "frequency": 8600, "gain": 0.0, "Q": 0.7 },
+    "preTone": { "frequency": 4200, "gain": 0.0, "Q": 0.2 },
+    "postTone": { "frequency": 6000, "gain": 0.0, "Q": 4.5 },
+    "preBass": { "frequency": 115, "gain": 0.0, "Q": 1.2 },
+    "postBass": { "frequency": 82, "gain": 0.0, "Q": 2.4 },
+    "postMiddle": { "frequency": 1000, "gain": -3.0, "Q": 1.8 },
+    "postTreble": { "frequency": 2100, "gain": 2.5, "Q": 0.0 }
+  }
+}

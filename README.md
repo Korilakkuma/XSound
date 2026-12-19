@@ -129,6 +129,7 @@ X.AmpSimulator.Cabinets.A1960(context: AudioContext);
 X.AmpSimulator.Cabinets.B1960(context: AudioContext);
 X.AmpSimulator.Cabinets.AV1960(context: AudioContext);
 X.AmpSimulator.Cabinets.BV1960(context: AudioContext);
+X.AmpSimulator.Cabinets.Rectifier4x12CelestionVintage30(context: AudioContext);
 ```
 
 ## Demo

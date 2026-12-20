@@ -19,6 +19,7 @@ import type { Fireball100Params } from './Preamps/ENGL/Fireball100';
 import type { SimpleCabinetParams } from './Cabinets/SimpleCabinet';
 import type { FilterBankCabinetParams } from './Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './Cabinets/IRCabinet';
+import type { JC1202x12OpenBackParams } from './Cabinets/Roland/JC1202x12OpenBack';
 import type { TwinReverb2x12OpenBackParams } from './Cabinets/Fender/TwinReverb2x12OpenBack';
 import type { Bassman4x10OpenBackParams } from './Cabinets/Fender/Bassman4x10OpenBack';
 import type { A1960Params } from './Cabinets/Marshall/A1960';
@@ -50,6 +51,7 @@ import { Fireball100 } from './Preamps/ENGL/Fireball100';
 import { SimpleCabinet } from './Cabinets/SimpleCabinet';
 import { FilterBankCabinet } from './Cabinets/FilterBankCabinet';
 import { IRCabinet } from './Cabinets/IRCabinet';
+import { JC1202x12OpenBack } from './Cabinets/Roland/JC1202x12OpenBack';
 import { TwinReverb2x12OpenBack } from './Cabinets/Fender/TwinReverb2x12OpenBack';
 import { Bassman4x10OpenBack } from './Cabinets/Fender/Bassman4x10OpenBack';
 import { A1960 } from './Cabinets/Marshall/A1960';
@@ -61,7 +63,7 @@ import { Rectifier4x12CelestionVintage30 } from './Cabinets/MesaBoogie/Rectifier
 
 export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103' | 'or120' | 'pro120' | 'savage120' | 'fireball100';
 
-export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'twin2x12' | 'bassman4x10' | '1960A' | '1960B' | '1960AV' | '1960BV' | 'mark1x12' | 'rectifier4x12';
+export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'jc-1202x12' | 'twin2x12' | 'bassman4x10' | '1960A' | '1960B' | '1960AV' | '1960BV' | 'mark1x12' | 'rectifier4x12';
 
 export type PreampCurve = Float32Array<ArrayBuffer> | null;
 
@@ -71,7 +73,7 @@ export type AmpSimulatorParams = {
   preampType?: PreampType,
   cabinetType?: CabinetType,
   preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params | CrushPro120Params | Savage120Params | Fireball100Params,
-  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | TwinReverb2x12OpenBackParams | Bassman4x10OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params | Mark1x12BlackShadowMC90Params | Rectifier4x12CelestionVintage30Params
+  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | JC1202x12OpenBackParams | TwinReverb2x12OpenBackParams | Bassman4x10OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params | Mark1x12BlackShadowMC90Params | Rectifier4x12CelestionVintage30Params
 };
 
 /**
@@ -82,7 +84,7 @@ export class AmpSimulator extends Effector {
   private cabinetType: CabinetType = 'simple';
 
   private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120 | CrushPro120 | Savage120 | Fireball100;
-  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | TwinReverb2x12OpenBack | Bassman4x10OpenBack | A1960 | B1960 | AV1960 | BV1960 | Mark1x12BlackShadowMC90 | Rectifier4x12CelestionVintage30;
+  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | JC1202x12OpenBack | TwinReverb2x12OpenBack | Bassman4x10OpenBack | A1960 | B1960 | AV1960 | BV1960 | Mark1x12BlackShadowMC90 | Rectifier4x12CelestionVintage30;
 
   // for export
   public static readonly Preamps = {
@@ -111,6 +113,7 @@ export class AmpSimulator extends Effector {
     SimpleCabinet,
     FilterBankCabinet,
     IRCabinet,
+    JC1202x12OpenBack,
     TwinReverb2x12OpenBack,
     Bassman4x10OpenBack,
     A1960,
@@ -550,6 +553,13 @@ export class AmpSimulator extends Effector {
                 break;
               }
 
+              case 'jc-1202x12': {
+                this.cabinetType = 'jc-1202x12';
+                this.cabinet     = new JC1202x12OpenBack(this.context);
+
+                break;
+              }
+
               case 'twin2x12': {
                 this.cabinetType = 'twin2x12';
                 this.cabinet     = new TwinReverb2x12OpenBack(this.context);
@@ -743,6 +753,12 @@ export class AmpSimulator extends Effector {
 
             if (this.cabinet instanceof IRCabinet) {
               const v: IRCabinetParams = value;
+
+              this.cabinet.param(v);
+            }
+
+            if (this.cabinet instanceof JC1202x12OpenBack) {
+              const v: JC1202x12OpenBackParams = value;
 
               this.cabinet.param(v);
             }

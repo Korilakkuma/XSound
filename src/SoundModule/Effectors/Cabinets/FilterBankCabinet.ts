@@ -49,6 +49,17 @@ export class FilterBankCabinet extends Effector {
       postTreble: { frequency:  500, gain:  3.0,  Q:  0.0 }
     },
 
+    // Roland
+    JC1202x12OpenBack: {
+      notch     : { frequency: 10500, gain:  0.0, Q: 0.5 },
+      preTone   : { frequency:  5800, gain:  0.0, Q: 0.0 },
+      postTone  : { frequency:  7800, gain:  0.0, Q: 2.5 },
+      preBass   : { frequency:    90, gain:  0.0, Q: 0.7 },
+      postBass  : { frequency:    60, gain:  0.0, Q: 1.2 },
+      postMiddle: { frequency:  1000, gain: -1.5, Q: 1.2 },
+      postTreble: { frequency:  3200, gain:  3.5, Q: 0.0 }
+    },
+
     // Fender
     TwinReverb2x12OpenBack: {
       notch     : { frequency: 9500, gain:  0.0, Q: 0.6 },

@@ -124,6 +124,7 @@ X.AmpSimulator.Cabinets.SimpleCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.FilterBankCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.IRCabinet(context: AudioContext);
 X.AmpSimulator.Cabinets.JC1202x12OpenBack(context: AudioContext);
+X.AmpSimulator.Cabinets.GSP2101Speaker(context: AudioContext);
 X.AmpSimulator.Cabinets.TwinReverb2x12OpenBack(context: AudioContext);
 X.AmpSimulator.Cabinets.Bassman4x10OpenBack(context: AudioContext);
 X.AmpSimulator.Cabinets.A1960(context: AudioContext);

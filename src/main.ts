@@ -95,6 +95,7 @@ import type { SimpleCabinetParams } from './SoundModule/Effectors/Cabinets/Simpl
 import type { FilterBankCabinetParams } from './SoundModule/Effectors/Cabinets/FilterBankCabinet';
 import type { IRCabinetParams } from './SoundModule/Effectors/Cabinets/IRCabinet';
 import type { JC1202x12OpenBack, JC1202x12OpenBackParams } from './SoundModule/Effectors/Cabinets/Roland/JC1202x12OpenBack';
+import type { GSP2101Speaker, GSP2101SpeakerParams } from './SoundModule/Effectors/Cabinets/DigiTech/GSP2101Speaker';
 import type { TwinReverb2x12OpenBack, TwinReverb2x12OpenBackParams } from './SoundModule/Effectors/Cabinets/Fender/TwinReverb2x12OpenBack';
 import type { Bassman4x10OpenBack, Bassman4x10OpenBackParams } from './SoundModule/Effectors/Cabinets/Fender/Bassman4x10OpenBack';
 import type { A1960, A1960Params } from './SoundModule/Effectors/Cabinets/Marshall/A1960';
@@ -808,6 +809,8 @@ export type {
   IRCabinetParams,
   JC1202x12OpenBack,
   JC1202x12OpenBackParams,
+  GSP2101Speaker,
+  GSP2101SpeakerParams,
   TwinReverb2x12OpenBack,
   TwinReverb2x12OpenBackParams,
   Bassman4x10OpenBack,

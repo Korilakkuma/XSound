@@ -60,6 +60,17 @@ export class FilterBankCabinet extends Effector {
       postTreble: { frequency:  3200, gain:  3.5, Q: 0.0 }
     },
 
+    // DigiTech
+    GSP2101Speaker: {
+      notch     : { frequency: 8200, gain:  0.0, Q: 1.0 },
+      preTone   : { frequency: 3900, gain:  0.0, Q: 0.4 },
+      postTone  : { frequency: 5400, gain:  0.0, Q: 4.5 },
+      preBass   : { frequency:  110, gain:  0.0, Q: 1.4 },
+      postBass  : { frequency:   75, gain:  0.0, Q: 2.8 },
+      postMiddle: { frequency: 1150, gain: -3.5, Q: 1.6 },
+      postTreble: { frequency: 2400, gain:  2.5, Q: 0.0 }
+    },
+
     // Fender
     TwinReverb2x12OpenBack: {
       notch     : { frequency: 9500, gain:  0.0, Q: 0.6 },

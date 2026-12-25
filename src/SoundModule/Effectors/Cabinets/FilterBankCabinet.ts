@@ -147,6 +147,17 @@ export class FilterBankCabinet extends Effector {
       postBass  : { frequency:   80, gain:  0.0, Q: 6.8 },
       postMiddle: { frequency: 1250, gain: -4.5, Q: 2.0 },
       postTreble: { frequency: 2400, gain:  3.5, Q: 0.0 }
+    },
+
+    // Soldano
+    Soldano4x12CelestionVintage30: {
+      notch     : { frequency: 7900, gain:  0.0, Q: 0.85 },
+      preTone   : { frequency: 3800, gain:  0.0, Q: 0.50 },
+      postTone  : { frequency: 5500, gain:  0.0, Q: 6.00 },
+      preBass   : { frequency:  108, gain:  0.0, Q: 2.20 },
+      postBass  : { frequency:   80, gain:  0.0, Q: 6.20 },
+      postMiddle: { frequency: 1350, gain: -4.0, Q: 2.00 },
+      postTreble: { frequency: 2300, gain:  3.2, Q: 0.00 }
     }
   };
 

@@ -29,6 +29,7 @@ import type { AV1960Params } from './Cabinets/Marshall/AV1960';
 import type { BV1960Params } from './Cabinets/Marshall/BV1960';
 import type { Mark1x12BlackShadowMC90Params } from './Cabinets/MesaBoogie/Mark1x12BlackShadowMC90';
 import type { Rectifier4x12CelestionVintage30Params } from './Cabinets/MesaBoogie/Rectifier4x12CelestionVintage30';
+import type { Soldano4x12CelestionVintage30Params } from './Cabinets/Soldano/Soldano4x12CelestionVintage30';
 
 import { Effector } from './Effector';
 import { JC120 } from './Preamps/JC120';
@@ -62,10 +63,11 @@ import { AV1960 } from './Cabinets/Marshall/AV1960';
 import { BV1960 } from './Cabinets/Marshall/BV1960';
 import { Mark1x12BlackShadowMC90 } from './Cabinets/MesaBoogie/Mark1x12BlackShadowMC90';
 import { Rectifier4x12CelestionVintage30 } from './Cabinets/MesaBoogie/Rectifier4x12CelestionVintage30';
+import { Soldano4x12CelestionVintage30 } from './Cabinets/Soldano/Soldano4x12CelestionVintage30';
 
 export type PreampType = 'jc-120' | 'gsp2101' | 'twin' | 'bassman' | 'jtm45' | 'jmp' | 'jcm800' | 'mark' | 'rectifier' | 'slo-100' | '5150' | 'uberschall' | 'ac30' | 'dr103' | 'or120' | 'pro120' | 'savage120' | 'fireball100';
 
-export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'jc-1202x12' | 'gsp2101speaker' | 'twin2x12' | 'bassman4x10' | '1960A' | '1960B' | '1960AV' | '1960BV' | 'mark1x12' | 'rectifier4x12';
+export type CabinetType = 'simple' | 'filterbank' | 'IR' | 'jc-1202x12' | 'gsp2101speaker' | 'twin2x12' | 'bassman4x10' | '1960A' | '1960B' | '1960AV' | '1960BV' | 'mark1x12' | 'rectifier4x12' | 'soldano4x12';
 
 export type PreampCurve = Float32Array<ArrayBuffer> | null;
 
@@ -75,7 +77,7 @@ export type AmpSimulatorParams = {
   preampType?: PreampType,
   cabinetType?: CabinetType,
   preamp?: JC120Params | GSP2101Params | TwinReverbParams | BassmanParams | JTM45Params | JMPParams | JCM800Params | MarkParams | RectifierParams | SLO100Params | Studio5150Params | UberschallParams | AC30Params | DR103Params | OR120Params | CrushPro120Params | Savage120Params | Fireball100Params,
-  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | JC1202x12OpenBackParams | GSP2101SpeakerParams | TwinReverb2x12OpenBackParams | Bassman4x10OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params | Mark1x12BlackShadowMC90Params | Rectifier4x12CelestionVintage30Params
+  cabinet?: SimpleCabinetParams | FilterBankCabinetParams | IRCabinetParams | JC1202x12OpenBackParams | GSP2101SpeakerParams | TwinReverb2x12OpenBackParams | Bassman4x10OpenBackParams | A1960Params | B1960Params | AV1960Params | BV1960Params | Mark1x12BlackShadowMC90Params | Rectifier4x12CelestionVintage30Params | Soldano4x12CelestionVintage30Params
 };
 
 /**
@@ -86,7 +88,7 @@ export class AmpSimulator extends Effector {
   private cabinetType: CabinetType = 'simple';
 
   private preamp: JC120 | GSP2101 | TwinReverb | Bassman | JTM45 | JMP | JCM800 | Mark | Rectifier | SLO100 | Studio5150 | Uberschall | AC30 | DR103 | OR120 | CrushPro120 | Savage120 | Fireball100;
-  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | JC1202x12OpenBack | GSP2101Speaker | TwinReverb2x12OpenBack | Bassman4x10OpenBack | A1960 | B1960 | AV1960 | BV1960 | Mark1x12BlackShadowMC90 | Rectifier4x12CelestionVintage30;
+  private cabinet: SimpleCabinet | FilterBankCabinet | IRCabinet | JC1202x12OpenBack | GSP2101Speaker | TwinReverb2x12OpenBack | Bassman4x10OpenBack | A1960 | B1960 | AV1960 | BV1960 | Mark1x12BlackShadowMC90 | Rectifier4x12CelestionVintage30 | Soldano4x12CelestionVintage30;
 
   // for export
   public static readonly Preamps = {
@@ -124,7 +126,8 @@ export class AmpSimulator extends Effector {
     AV1960,
     BV1960,
     Mark1x12BlackShadowMC90,
-    Rectifier4x12CelestionVintage30
+    Rectifier4x12CelestionVintage30,
+    Soldano4x12CelestionVintage30
   } as const;
 
   /**
@@ -625,6 +628,13 @@ export class AmpSimulator extends Effector {
 
                 break;
               }
+
+              case 'soldano4x12': {
+                this.cabinetType = 'soldano4x12';
+                this.cabinet     = new Soldano4x12CelestionVintage30(this.context);
+
+                break;
+              }
             }
 
             this.connect();
@@ -823,6 +833,12 @@ export class AmpSimulator extends Effector {
 
             if (this.cabinet instanceof Rectifier4x12CelestionVintage30) {
               const v: Rectifier4x12CelestionVintage30Params = value;
+
+              this.cabinet.param(v);
+            }
+
+            if (this.cabinet instanceof Soldano4x12CelestionVintage30) {
+              const v: Soldano4x12CelestionVintage30Params = value;
 
               this.cabinet.param(v);
             }
